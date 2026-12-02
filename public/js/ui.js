@@ -48,7 +48,6 @@ function navHTML() {
     <a class="logo" href="/"><img src="/favicon.svg" alt="">AxR<b>CARDS</b></a>
     <nav class="nav-links">${LINKS.map(([h, l]) => `<a href="${h}" class="${here === h ? 'on' : ''}">${l}</a>`).join('')}</nav>
     <div class="nav-right" id="navright"></div>
-    <button class="iconsq" id="sfxbtn" aria-label="Toggle sound" title="Sound"></button>
     <button class="iconsq burger" id="burger" aria-label="Menu" aria-expanded="false">${icon('menu')}</button>
   </div></header>`;
 }
