@@ -41,7 +41,7 @@ export function gem(name = 'diamond', size = 40) {
   return `<svg class="gem" width="${size}" height="${size}" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`;
 }
 
-const LINKS = [['/rankings', 'Rankings'], ['/gallery', 'Gallery'], ['/how-it-works', 'How it works'], ['/faq', 'FAQ'], ['/commands', 'Commands'], ['/updates', 'Updates']];
+const LINKS = [['/rankings', 'Rankings'], ['/editor', 'Editor'], ['/gallery', 'Gallery'], ['/how-it-works', 'How it works'], ['/faq', 'FAQ'], ['/commands', 'Commands'], ['/updates', 'Updates']];
 function navHTML() {
   const here = location.pathname.replace(/\/$/, '').replace(/\.html$/, '');
   return `<header class="nav"><div class="wrap">

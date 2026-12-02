@@ -6,7 +6,6 @@
 </head><body>
 <div id="nav"></div>
 <div class="hero-wrap">
-  <canvas class="scape" id="scape"></canvas>
   <div class="wrap hero">
     <div>
       <div class="eyebrow">AxR Rankings</div>
@@ -42,17 +41,15 @@
 </main>
 <footer class="foot" id="footer"></footer>
 <script type="module">
-import { mountChrome, fillNavUser, gem, esc } from '/js/ui.js';
-import { drawScape } from '/js/pixelscape.js';
+import { mountChrome, fillNavUser, icon, esc } from '/js/ui.js';
 import { drawCard, cardSize, buildCardData, sanitizeConfig, DEFAULT_CONFIG } from '/js/card-core.js';
 import { loadFonts } from '/js/boot.js';
 mountChrome();
 if (new URLSearchParams(location.search).get('error')) document.getElementById('err').innerHTML = '<span style="color:#ffb3b5">Login failed. Please try again.</span>';
 fillNavUser().then((m) => { if (m) for (const id of ['cta', 'cta2']) { const c = document.getElementById(id); c.textContent = 'Open the editor'; c.href = '/editor'; c.classList.remove('discord'); c.classList.add('primary'); } });
-drawScape(document.getElementById('scape'));
-const tiles = [['diamond', 'Rankings', 'See every ranked player and open their card.', '/rankings'], ['emerald', 'Card editor', 'Design your card with a live preview.', '/editor'], ['gold', 'Gallery', 'Example cards you can start from.', '/gallery'],
-  ['lapis', 'How it works', 'Points, combat ranks and the steps.', '/how-it-works'], ['amethyst', 'FAQ', 'Answers to the usual questions.', '/faq'], ['redstone', 'Bot commands', 'How to post cards in Discord.', '/commands'], ['emerald', 'Templates', 'Layouts made by players. Use one on your card.', '/templates'], ['lapis', 'Updates', 'See what is new on the site.', '/updates'], ['gold', 'Tournament', 'Live bracket and sign-ups.', '/tournament']];
-document.getElementById('tiles').innerHTML = tiles.map(([g, t, d, h]) => '<a class="tile" href="' + h + '"><div class="gslot inset">' + gem(g, 40) + '</div><div><h3>' + t + '</h3><p>' + d + '</p></div></a>').join('');
+const tiles = [['trophy', 'Rankings', 'See every ranked player and open their card.', '/rankings'], ['palette', 'Card editor', 'Design your card with a live preview.', '/editor'], ['image', 'Gallery', 'Example cards you can start from.', '/gallery'],
+  ['chart', 'How it works', 'Points, combat ranks and the steps.', '/how-it-works'], ['search', 'FAQ', 'Answers to the usual questions.', '/faq'], ['link', 'Bot commands', 'How to post cards in Discord.', '/commands'], ['layout', 'Templates', 'Layouts made by players. Use one on your card.', '/templates'], ['edit', 'Updates', 'See what is new on the site.', '/updates']];
+document.getElementById('tiles').innerHTML = tiles.map(([g, t, d, h]) => '<a class="tile" href="' + h + '"><div class="gslot inset">' + icon(g) + '</div><div><h3>' + t + '</h3><p>' + d + '</p></div></a>').join('');
 await loadFonts();
 const T = { SWORD: 'HT2', AXE: 'LT3', UHC: 'HT3', DPOT: 'LT2', NPOT: 'HT4', SMP: 'LT4', SMACE: 'HT1', EMACE: 'LT3', DSMP: 'HT3', CRYSTAL: 'LT2' };
 const cfg = sanitizeConfig(DEFAULT_CONFIG), cv = document.getElementById('hero'), s = cardSize(cfg);
