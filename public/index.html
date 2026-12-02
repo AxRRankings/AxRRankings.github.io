@@ -22,7 +22,7 @@
 </div>
 <main class="wrap">
   <section class="section">
-    <div class="section-head"><h2>Find your way around</h2><p>Everything has its own page.</p></div>
+    <div class="section-head"><h2>Find your way around</h2></div>
     <div class="tiles" id="tiles"></div>
   </section>
 
@@ -48,7 +48,7 @@ mountChrome();
 if (new URLSearchParams(location.search).get('error')) document.getElementById('err').innerHTML = '<span style="color:#ffb3b5">Login failed. Please try again.</span>';
 fillNavUser().then((m) => { if (m) for (const id of ['cta', 'cta2']) { const c = document.getElementById(id); c.textContent = 'Open the editor'; c.href = '/editor'; c.classList.remove('discord'); c.classList.add('primary'); } });
 const tiles = [['trophy', 'Rankings', 'See every ranked player and open their card.', '/rankings'], ['palette', 'Card editor', 'Design your card with a live preview.', '/editor'], ['image', 'Gallery', 'Example cards you can start from.', '/gallery'],
-  ['chart', 'How it works', 'Points, combat ranks and the steps.', '/how-it-works'], ['search', 'FAQ', 'Answers to the usual questions.', '/faq'], ['link', 'Bot commands', 'How to post cards in Discord.', '/commands'], ['layout', 'Templates', 'Layouts made by players. Use one on your card.', '/templates'], ['edit', 'Updates', 'See what is new on the site.', '/updates']];
+  ['chart', 'How it works', 'Points, combat ranks and the steps.', '/how-it-works'], ['search', 'FAQ', 'Answers to the usual questions.', '/faq'], ['layout', 'Templates', 'Layouts made by players. Use one on your card.', '/templates']];
 document.getElementById('tiles').innerHTML = tiles.map(([g, t, d, h]) => '<a class="tile" href="' + h + '"><div class="gslot inset">' + icon(g) + '</div><div><h3>' + t + '</h3><p>' + d + '</p></div></a>').join('');
 await loadFonts();
 const T = { SWORD: 'HT2', AXE: 'LT3', UHC: 'HT3', DPOT: 'LT2', NPOT: 'HT4', SMP: 'LT4', SMACE: 'HT1', EMACE: 'LT3', DSMP: 'HT3', CRYSTAL: 'LT2' };
