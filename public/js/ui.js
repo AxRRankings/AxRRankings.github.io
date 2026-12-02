@@ -85,7 +85,7 @@ export async function fillNavUser() {
     el.innerHTML = `<a class="btn sm primary" href="/editor">Editor</a><span class="who">${m.avatarUrl ? `<img src="${esc(m.avatarUrl)}" alt="">` : ''}<span>${esc(m.user.username)}</span></span>`;
     return m;
   } catch {
-    el.innerHTML = `<a class="btn sm discord" href="/api/auth/login">Login</a>`;
+    el.innerHTML = `<a class="btn sm primary" href="https://discord.gg/SMrQq459qK" target="_blank" rel="noopener">Join the server</a>`;
     return null;
   }
 }
