@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1d1e22"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/css/site.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07050d"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/css/site.css">
 <title>AxR Battle Cards</title>
 <meta name="description" content="Build a custom Battle Card from your AxR Rankings tiers and post it in Discord.">
 </head><body>
@@ -8,7 +8,7 @@
 <div class="hero-wrap">
   <div class="wrap hero">
     <div>
-      <div class="eyebrow">AxR Rankings</div>
+      <div class="eyebrow">AxR Rankings · Battle Cards</div>
       <h1>Build your <em>Battle Card</em></h1>
       <p class="lead">Your tiers come straight from the AxR server. You decide how the card looks. Post it in any Discord channel with <code>1battlecard</code>.</p>
       <div class="actions">
@@ -45,7 +45,7 @@ import { mountChrome, fillNavUser, icon, esc } from '/js/ui.js';
 import { drawCard, cardSize, buildCardData, sanitizeConfig, DEFAULT_CONFIG } from '/js/card-core.js';
 import { loadFonts } from '/js/boot.js';
 mountChrome();
-if (new URLSearchParams(location.search).get('error')) document.getElementById('err').innerHTML = '<span style="color:#ffb3b5">Login failed. Please try again.</span>';
+if (new URLSearchParams(location.search).get('error')) document.getElementById('err').innerHTML = '<span style="color:#ff8fa3">Login failed. Please try again.</span>';
 fillNavUser().then((m) => { if (m) for (const id of ['cta', 'cta2']) { const c = document.getElementById(id); c.textContent = 'Open the editor'; c.href = '/editor'; c.classList.remove('discord'); c.classList.add('primary'); } });
 const tiles = [['trophy', 'Rankings', 'See every ranked player and open their card.', '/rankings'], ['palette', 'Card editor', 'Design your card with a live preview.', '/editor'], ['image', 'Gallery', 'Example cards you can start from.', '/gallery'],
   ['chart', 'How it works', 'Points, combat ranks and the steps.', '/how-it-works'], ['search', 'FAQ', 'Answers to the usual questions.', '/faq'], ['layout', 'Templates', 'Layouts made by players. Use one on your card.', '/templates']];
