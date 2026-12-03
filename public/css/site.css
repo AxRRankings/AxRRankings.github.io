@@ -613,3 +613,42 @@ input[type=range] { accent-color: #C9A24A; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
 @media (min-width: 1100px) { .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .tile { flex-direction: column; align-items: flex-start; }
+
+/* =====================================================================
+   PURPLE AND RED THEME: the server colours. Same layout, new palette.
+   ===================================================================== */
+:root {
+  --bg: #0A0710; --ink: #2A1A3A; --line: #2A1A3A; --line-hi: #4A2A66;
+  --panel: #120C1B; --slot: #0E0914; --btn: #1B1128;
+  --green: #A24BFF; --green-hi: #C084FF; --green-lo: #6A2BB0;
+  --text: #F4EEFA; --muted: #B8A8CC; --faint: #8573A0;
+  --gold: #FF6B84; --red: #FF4D6A; --diamond: #FF6B84; --xp: #FF6B84;
+  --grad: linear-gradient(110deg, #8B35FF 0%, #F0344B 100%);
+}
+body::before { background: radial-gradient(900px 520px at 80% -5%, rgba(139,53,255,.16), transparent 70%), radial-gradient(700px 480px at 0% 40%, rgba(240,52,75,.08), transparent 70%); }
+.nav { background: rgba(10,7,16,.88); }
+.nav-links { background: #0A0710; }
+.hero-wrap { background: radial-gradient(800px 460px at 78% 40%, rgba(139,53,255,.20), transparent 70%), radial-gradient(500px 360px at 95% 80%, rgba(240,52,75,.12), transparent 70%); }
+.cta-band { background: radial-gradient(700px 260px at 30% 0, rgba(139,53,255,.18), transparent 70%), radial-gradient(600px 260px at 80% 100%, rgba(240,52,75,.12), transparent 70%), var(--panel); }
+.frame { background: #0E0914; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 90px rgba(139,53,255,.14); }
+.inset, .hotdemo, .hotbar, .group, .canvas-wrap, .tbl th, code, .code, .discordmock, .rk-t, .rk-search input, input[type=text], input[type=color], .tile .gslot { background: #0E0914; }
+.hotdemo div, .notice, .banner-msg, .pill { background: #150E20; }
+.tile:hover, .rk-row:hover, .toast { background: #1A1128; }
+.toggle .sw, .rk-av, .top-item img, .top-item .av { background: #1B1128; }
+.foot { background: #07040C; }
+.modal { background: rgba(6,3,10,.84); }
+input[type=range] { accent-color: #B23FE0; }
+
+/* gradient accents */
+.hero h1 em, .logo b, .top-item .n, .kpi b, .rk-row:nth-child(-n+3) .rk-pos { background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+.btn.primary, .rk-tab.on, .seg button.on, .step::before, .toggle input:checked + .sw { background: var(--grad); border-color: transparent; color: #fff; }
+.btn.primary:hover { background: var(--grad); filter: brightness(1.12); border-color: transparent; color: #fff; }
+.eyebrow::before { background: var(--grad); height: 2px; }
+.callout { border-left: 0; position: relative; }
+.callout::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--grad); }
+.tab.on { border-image: var(--grad) 1; }
+.hb-sel, .hotdemo div.sel { border-color: #A24BFF !important; box-shadow: 0 0 0 1px #6A2BB0, 0 0 18px rgba(139,53,255,.35) !important; }
+.tile:hover, .gal-card:hover, .top-item:hover { border-color: #A24BFF; }
+.tile .gslot { color: #C084FF; }
+.btn:hover { border-color: #A24BFF; color: #FF8DA0; }
+.nav-links a::after { background: var(--grad) !important; }
