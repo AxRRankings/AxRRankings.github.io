@@ -5,7 +5,8 @@
 <meta name="description" content="Build a custom Battle Card from your AxR Rankings tiers and post it in Discord.">
 </head><body>
 <div id="nav"></div>
-<div class="hero-wrap">
+<section class="gate"><h1>Find your way..!</h1><div class="gate-grid" id="tiles"></div><a class="gate-down" href="#home" aria-label="Scroll down">&#8595;</a></section>
+<div class="hero-wrap" id="home">
   <div class="wrap hero">
     <div>
       <div class="eyebrow">AxR Rankings</div>
@@ -21,11 +22,6 @@
   </div>
 </div>
 <main class="wrap">
-  <section class="section">
-    <div class="section-head"><h2>Find your way around</h2></div>
-    <div class="tiles" id="tiles"></div>
-  </section>
-
   <section class="section">
     <div class="section-head"><h2>Nine card slots</h2><p>Keep up to nine designs and switch between them like items in your hotbar. Press 1 to 9, or tap a slot. Publish the one you want Discord to show.</p></div>
     <div class="hotdemo"><div>1</div><div>2</div><div class="sel">3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div><div>9</div></div>
@@ -47,9 +43,8 @@ import { loadFonts } from '/js/boot.js';
 mountChrome();
 if (new URLSearchParams(location.search).get('error')) document.getElementById('err').innerHTML = '<span style="color:#ff8fa3">Login failed. Please try again.</span>';
 fillNavUser().then((m) => { if (m) for (const id of ['cta', 'cta2']) { const c = document.getElementById(id); c.textContent = 'Open the editor'; c.href = '/editor'; c.classList.remove('discord'); c.classList.add('primary'); } });
-const tiles = [['trophy', 'Rankings', 'See every ranked player and open their card.', '/rankings'], ['palette', 'Card editor', 'Design your card with a live preview.', '/editor'], ['image', 'Gallery', 'Example cards you can start from.', '/gallery'],
-  ['chart', 'How it works', 'Points, combat ranks and the steps.', '/how-it-works'], ['search', 'FAQ', 'Answers to the usual questions.', '/faq'], ['layout', 'Templates', 'Layouts made by players. Use one on your card.', '/templates']];
-document.getElementById('tiles').innerHTML = tiles.map(([g, t, d, h]) => '<a class="tile" href="' + h + '"><div class="gslot inset">' + icon(g) + '</div><div><h3>' + t + '</h3><p>' + d + '</p></div></a>').join('');
+const tiles = [['Card editor', '/editor'], ['Rankings', '/rankings'], ['Templates', '/templates'], ['How it works', '/how-it-works'], ['FAQ', '/faq'], ['Gallery', '/gallery']];
+document.getElementById('tiles').innerHTML = tiles.map(([t, h]) => '<a class="gate-btn" href="' + h + '">' + t + '</a>').join('');
 await loadFonts();
 const T = { SWORD: 'HT2', AXE: 'LT3', UHC: 'HT3', DPOT: 'LT2', NPOT: 'HT4', SMP: 'LT4', SMACE: 'HT1', EMACE: 'LT3', DSMP: 'HT3', CRYSTAL: 'LT2' };
 const cfg = sanitizeConfig(DEFAULT_CONFIG), cv = document.getElementById('hero'), s = cardSize(cfg);

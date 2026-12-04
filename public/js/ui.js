@@ -20,6 +20,7 @@ export const ICONS = {
   trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>',
   edit: '<path d="M4 20h4L20 8l-4-4L4 16v4z"/>',
   search: '<circle cx="10" cy="10" r="6"/><path d="m21 21-6-6"/>',
+  back: '<path d="M19 12H5m6-6-6 6 6 6"/>',
   menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
   sound: '<path d="M4 9v6h4l5 4V5L8 9H4zM17 8a5 5 0 0 1 0 8"/>',
   mute: '<path d="M4 9v6h4l5 4V5L8 9H4zM17 9l5 6M22 9l-5 6"/>',
@@ -45,7 +46,7 @@ const LINKS = [['/rankings', 'Rankings'], ['/editor', 'Editor'], ['/gallery', 'G
 function navHTML() {
   const here = location.pathname.replace(/\/$/, '').replace(/\.html$/, '');
   return `<header class="nav"><div class="wrap">
-    <a class="logo" href="/"><img src="/favicon.svg" alt="">AxR<b>CARDS</b></a>
+    ${here === '' || here === '/index' ? '' : `<button class="back" id="back" aria-label="Go back">${icon('back')}<span>Back</span></button>`}<a class="logo" href="/"><img src="/favicon.svg" alt="">AxR<b>CARDS</b></a>
     <nav class="nav-links">${LINKS.map(([h, l]) => `<a href="${h}" class="${here === h ? 'on' : ''}">${l}</a>`).join('')}</nav>
     <div class="nav-right" id="navright"></div>
     <button class="iconsq burger" id="burger" aria-label="Menu" aria-expanded="false">${icon('menu')}</button>
@@ -69,6 +70,7 @@ export function mountChrome() {
 }
 document.addEventListener('click', (e) => {
   const nav = document.querySelector('.nav');
+  if (e.target.closest('#back')) { if (history.length > 1 && document.referrer.startsWith(location.origin)) history.back(); else location.href = '/'; return; }
   if (e.target.closest('#sfxbtn')) { sfx.setMuted(!sfx.muted); syncSfxBtn(); if (!sfx.muted) sfx.pop(); return; }
   if (!nav) return;
   const b = e.target.closest('#burger');

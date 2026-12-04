@@ -430,3 +430,20 @@ h1, h2, h3 { letter-spacing: -.035em; font-weight: 600; }
 .toast { border-radius: 8px; box-shadow: none; } .notice, .banner-msg { border-radius: 8px; }
 .foot { background: none; margin-top: 110px; }
 .dot { box-shadow: none; }
+
+/* back button */
+.back { appearance: none; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px 0 10px; cursor: pointer; font: 700 13px var(--sans); color: var(--text); background: var(--surf2); border: 1px solid var(--line-hi); border-radius: 8px; margin-right: 4px; }
+.back:hover { border-color: #d63fb0; }
+.back svg.i { width: 18px; height: 18px; }
+@media (max-width: 520px) { .back span { display: none; } .back { padding: 0 10px; } }
+
+/* gate: plain opening screen */
+.gate { min-height: calc(100svh - 64px); display: grid; align-content: center; justify-items: center; gap: 44px; padding: 40px 16px 70px; text-align: center; position: relative; }
+.gate h1 { font-size: clamp(34px, 8vw, 84px); font-weight: 600; }
+.gate-grid { display: grid; gap: 12px; width: min(760px, 100%); grid-template-columns: 1fr 1fr; }
+.gate-btn { display: grid; place-items: center; min-height: 72px; padding: 0 18px; font: 600 clamp(15px, 2.2vw, 19px) var(--display); letter-spacing: -.02em; color: var(--text); background: none; border: 1px solid var(--line-hi); border-radius: 10px; transition: background .2s, border-color .2s, color .2s; }
+.gate-btn:hover, .gate-btn:focus-visible { background: var(--grad); border-color: transparent; color: #fff; }
+@media (min-width: 700px) { .gate-grid { grid-template-columns: repeat(3, 1fr); } .gate-btn { min-height: 96px; } }
+.gate-down { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); width: 44px; height: 44px; display: grid; place-items: center; color: var(--faint); font-size: 20px; border: 1px solid var(--line); border-radius: 50%; animation: nudge 2s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translate(-50%, 6px); } }
+@media (prefers-reduced-motion: reduce) { .gate-down { animation: none; } }
